@@ -1,0 +1,10 @@
+node_modules/
+downloads/
+*.log
+.env
+.env.*
+!.env.example
+.cache/
+_soutu_jm_*/
+_soutu_jm_profile/
+_soutu_jm_dl_test/

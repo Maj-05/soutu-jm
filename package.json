@@ -1,0 +1,24 @@
+{
+  "name": "soutu-jm",
+  "version": "0.1.0",
+  "description": "以图搜本 → 禁漫查 jm 号 → tj/jmcomic 下载的一体化命令行工具",
+  "type": "module",
+  "bin": {
+    "soutu-jm": "./bin/soutu-jm.mjs"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node ./bin/soutu-jm.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "soutubot",
+    "18comic",
+    "jmcomic",
+    "nhentai",
+    "cli"
+  ],
+  "license": "MIT"
+}
