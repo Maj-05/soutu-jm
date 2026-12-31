@@ -113,7 +113,13 @@ export async function searchJmComic(browser, query, options = {}) {
   const url = `${SEARCH_BASE}?search_query=${encodeURIComponent(query)}&main_tag=0`
   await browser.navigate(url)
   const page = await browser.waitFor(
-    (p) => p.ready === 'complete' && p.url.includes('/search/photos') && p.title && !isChallengeTitle(p.title),
+    // 搜索结果页常有广告/统计脚本一直不结束，readyState 会卡在 interactive；
+    // 标题已经是禁漫搜索页，且结果卡片已出现（或页面明确写了没结果）就算加载好。
+    (p) => p.url.includes('/search/photos') && p.title && !isChallengeTitle(p.title) && (
+      p.ready === 'complete'
+      || Number(p.cards) > 0
+      || /搜索結果|搜尋結果|搜索结果|沒有找到|没有找到|no results|not found/i.test(p.body || '')
+    ),
     { timeoutMs: Number(options.challengeTimeoutMs || 70000), label: '18comic 搜索页（Cloudflare 验证）' },
   )
   const raw = await browser.evaluate(`JSON.stringify({

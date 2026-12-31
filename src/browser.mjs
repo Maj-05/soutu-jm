@@ -173,9 +173,9 @@ export class BrowserSession {
 
   async info() {
     try {
-      const raw = await this.evaluate('JSON.stringify({title:document.title,url:location.href,ready:document.readyState,body:(document.body?.innerText||"").slice(0,5000)})', { timeoutMs: 5000 })
+      const raw = await this.evaluate('JSON.stringify({title:document.title,url:location.href,ready:document.readyState,cards:document.querySelectorAll(\'.list-col a[href*="/album/"]\').length,body:(document.body?.innerText||"").slice(0,5000)})', { timeoutMs: 5000 })
       return JSON.parse(raw)
-    } catch { return { title: '', url: '', ready: 'loading', body: '' } }
+    } catch { return { title: '', url: '', ready: 'loading', cards: 0, body: '' } }
   }
 
   /** 轮询直到 predicate 返回 true；Cloudflare 验证期间页面跳转导致的 evaluate 失败会被忽略。 */
